@@ -3,7 +3,8 @@
 # Output: release/<board>[-pio|-vga]_frank-dev_A_BB.uf2 (console on the UART: the native USB is the host),
 #         release/players/ (the players for Make firmware's other boards: copy to the card's /frankdev/players),
 #         release/card/ (the card's files, as tools/sdcard.sh makes them: copy to its root),
-#         release/licences/ (THIRD-PARTY.md and the licence texts it names)
+#         release/licences/ (THIRD-PARTY.md and the licence texts it names),
+#         release/frank-dev_A_BB_sdcard.zip, release/frank-dev_A_BB_licences.zip (the same, for a GitHub release)
 # SPDX-License-Identifier: GPL-3.0-or-later
 set -e
 cd "$(dirname "$0")"
@@ -61,3 +62,8 @@ cp third_party/oldschool-pc-fonts/LICENSE.TXT "$L/IBM-BIOS-font-VileR-CC-BY-SA-4
 cp third_party/minijvm/java/LICENSE "$L/miniJVM-classes-GPL-2.0.txt"
 cp third_party/minijvm/java/CLASSPATH_EXCEPTION "$L/miniJVM-classes-Classpath-exception.txt"
 echo "$L/"
+# the card and the licences as zips, for the GitHub release
+rm -f release/*.zip
+(cd release/card && zip -qr -X "../frank-dev_${V}_sdcard.zip" .)
+(cd release && zip -qr -X "frank-dev_${V}_licences.zip" licences)
+echo "release/frank-dev_${V}_sdcard.zip release/frank-dev_${V}_licences.zip"
