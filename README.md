@@ -5,9 +5,9 @@ two-panel file manager in the manner of Volkov Commander, with a Turbo
 Pascal–style IDE, two C compilers that run on the board itself (TinyCC, and
 gcc 2.95.3 optimising for Thumb), Lua 5.4, more languages from the card (BBC
 BASIC, MicroPython, JavaScript, Lisp, Turbo Pascal, Forth, Wren, Perl, Tcl,
-Berry, Scheme, Java, assembly), and one API to the whole board: the text screen and graphics
-modes, sound, keys, the mouse and pads, the clock, the network and the
-expansion header. Built on [frank-sdk](https://github.com/rh1tech/frank-sdk);
+Berry, Scheme, Java, assembly), and one API to the whole board: the text
+screen and graphics modes, sound, keys, the mouse and pads, the clock, the
+network and the expansion header. Built on [frank-sdk](https://github.com/rh1tech/frank-sdk);
 developed on the FRANK PGA (RP2350B, 8 MB PSRAM).
 
 What it can do, from the card:
@@ -84,10 +84,9 @@ input is its own). On the Murmulator 1.x's 4 MB flash frank-dev takes the top
    DOOM and Prince of Persia built and their sources, gcc's `cc1.elf`), laid
    out as the card's root: copy its contents there, or upload them with
    `tools/card.sh` with the board connected. (A release has the same as
-   `card/`.) The games' data are not included: DOOM's WADs go in `/idtech1`,
-   Prince of Persia's files as `examples/prince/README.md` says.
-   Game data is not included: DOOM wants a WAD in `/idtech1`, Prince of
-   Persia its files in `/prince` ([examples/prince](examples/prince/README.md)).
+   `frank-dev_A_BB_sdcard.zip`: unzip it onto the card.) Game data is not
+   included: DOOM wants a WAD in `/idtech1`, Prince of Persia its files in
+   `/prince` ([examples/prince](examples/prince/README.md)).
 3. Boot. The commander opens on the card (`C:`; a USB stick in the host port
    is `D:`); F1 lists the keys, `HELP` the commands.
 

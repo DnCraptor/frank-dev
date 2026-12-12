@@ -288,7 +288,7 @@ static void big_message(const char *a, const char *b, int col, int frames) {
 /* ---- the end: the FRANK boots ---- */
 static void ending(int score) {
     static const char *const boot[] = {
-        "FRANK-DEV 0.07 ON A FRANK M2",
+        "FRANK-DEV 1.00 ON A FRANK M2",
         "RP2350B, 2 CORES, 504 MHZ",
         "PSRAM ... 8192 KB OK",
         "HDMI .... 640X480 OK",
