@@ -8,8 +8,10 @@ its sound effects and its OPL music.
 run /frankdev/games/doom.elf [-iwad /idtech1/DOOM2.WAD] [-timedemo demo1] [-nosound]
 ```
 
-The IWAD is `/idtech1/DOOM.WAD` unless `-iwad` names another (DOOM 2, the
-shareware DOOM1.WAD, Freedoom). The WADs are not included.
+Without `-iwad` it looks for the IWAD next to `doom.elf`, then in the current
+directory, then in `/idtech1`, by these names in turn: DOOM.WAD, DOOM2.WAD,
+PLUTONIA.WAD, TNT.WAD, DOOM1.WAD (the shareware), FREEDOOM1.WAD, FREEDOOM2.WAD.
+`-iwad` names any other. The WADs are not included.
 
 ## Building
 

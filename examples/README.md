@@ -19,12 +19,15 @@ languages are timed with) and `error` (an error the IDE goes to) for each:
 
 ## Games (`/frankdev/games`)
 
+A game of one file is here as its source; a bigger one as its `.elf`, with its
+sources in `/frankdev/src/NAME`.
+
 | | |
 |---|---|
 | `tetris.c` | Falling blocks in the text mode: next piece, levels, sound. Arrows, Space drops, P pauses. |
 | `snake.c` | The snake grows on apples and speeds up. Arrows steer. |
 | `breakout.c` | Bat, ball and coloured bricks, with sparks, at 320x240 on two buffers. Held arrows, Space launches. |
-| `zopa/` | *Dangerous Dev in the Z0PA Factory*: a platform game in the manner of Dangerous Dave 2, two levels and a boss, its art, sound effects and music all made by its C at start-up (`run zopa.rsp`, or `run zopa.rsp music 0..9` for the songs). Arrows walk, Up and Down aim, Space jumps, Ctrl shoots, Z kneels, R reloads, D on the title a demo, F the frame rate. |
+| `zopa.elf` | *Dangerous Dev in the Z0PA Factory*: a platform game in the manner of Dangerous Dave 2, two levels and a boss, its art, sound effects and music all made by its C at start-up (`run zopa.elf`, `run zopa.elf music 0..9` for the songs; its sources in `/frankdev/src/zopa`, where `run zopa.rsp` compiles them on the board). Arrows walk, Up and Down aim, Space jumps, Ctrl shoots, Z kneels, R reloads, D on the title a demo, F the frame rate. |
 | `prince.elf` | Prince of Persia, the whole game in colour with its sound ([prince/](prince/README.md): SDLPoP as frank-prince runs it, built with `fkcc` or on the board with `gcc @prince.gcc`; its files go in `/prince`). |
 | `doom.elf` | DOOM, with its sound effects and OPL music ([doom/](doom/README.md): doomgeneric, built with `fkcc` or on the board with `gcc @doom.gcc`; a WAD goes in `/idtech1`). |
 
@@ -77,4 +80,5 @@ languages are timed with) and `error` (an error the IDE goes to) for each:
 ## Bigger
 
 `zxspectrum/`: FRANK OS's ZX Spectrum 48K emulator, built on the board from
-`zx.rsp` (Ctrl+F9 in the IDE) or on a PC with `build.sh` (`/frankdev/zx.elf`).
+`zx.rsp` (Ctrl+F9 in the IDE, in `/frankdev/src/zx`) or on a PC with `build.sh`
+(`/frankdev/games/zx.elf`).

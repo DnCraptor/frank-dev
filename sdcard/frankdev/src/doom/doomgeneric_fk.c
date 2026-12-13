@@ -92,13 +92,38 @@ int DG_GetKey(int *pressed, unsigned char *key) {
     return 0;
 }
 
+/* the IWAD when none is given: the first of these names next to doom.elf, then
+ * in the current directory, then in /idtech1 (/idtech1/DOOM.WAD if none is) */
+static char *find_iwad(const char *self) {
+    static const char *const names[] = {"DOOM.WAD", "DOOM2.WAD", "PLUTONIA.WAD", "TNT.WAD",
+                                        "DOOM1.WAD", "FREEDOOM1.WAD", "FREEDOOM2.WAD"};
+    static char path[256];
+    char dir[200] = ".";
+    const char *slash = self ? strrchr(self, '/') : NULL;
+    const char *dirs[3] = {dir, ".", "/idtech1"};
+    unsigned d, k;
+    struct stat st;
+    if (slash && (size_t)(slash - self) < sizeof dir) {
+        memcpy(dir, self, slash - self);
+        dir[slash - self] = 0;
+        if (!dir[0]) strcpy(dir, "/");
+    }
+    for (d = 0; d < 3; d++)
+        for (k = 0; k < sizeof names / sizeof names[0]; k++) {
+            snprintf(path, sizeof path, "%s%s%s", dirs[d],
+                     dirs[d][strlen(dirs[d]) - 1] == '/' ? "" : "/", names[k]);
+            if (!stat(path, &st)) return path;
+        }
+    return "/idtech1/DOOM.WAD";
+}
+
 int main(int argc, char **argv) {
-    /* the default IWAD unless one is given: run doom.elf [-timedemo demo1 ...] */
-    static char *args[64] = {"doom", "-iwad", "/idtech1/DOOM.WAD"};
+    /* the IWAD found by find_iwad unless one is given: run doom.elf [-timedemo demo1 ...] */
+    static char *args[64] = {"doom", "-iwad", NULL};
     int n = 1, iwad = 0, i;
     for (i = 1; i < argc; i++)
         if (!strcmp(argv[i], "-iwad")) iwad = 1;
-    if (!iwad) n = 3;
+    if (!iwad) args[2] = find_iwad(argc > 0 ? argv[0] : NULL), n = 3;
     for (i = 1; i < argc && n < 63; i++) args[n++] = argv[i];
     args[n] = NULL;
     mkdir("/tmp", 0755);   /* the music: each song goes through /tmp/doom.mid (M_TempFile) */

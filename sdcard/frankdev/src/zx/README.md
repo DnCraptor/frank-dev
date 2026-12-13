@@ -2,15 +2,15 @@
 
 FRANK OS's ZX Spectrum emulator (rhea, `apps/source/zxspectrum`) on frank-dev's API: the
 first big program built on a PC with `tools/fkcc` and run by the board. `tools/sdcard.sh`
-puts it, built, in the card's `/frankdev/zx` with these sources.
+puts it, built, in the card's `/frankdev/games/zx.elf`, and these sources in `/frankdev/src/zx`.
 
 ```
 examples/zxspectrum/build.sh zx.elf                      # on the PC
-tools/upload.py zx.elf /frankdev/zx/zx.elf /dev/cu.usbmodemXXXX
+tools/upload.py zx.elf /frankdev/games/zx.elf /dev/cu.usbmodemXXXX
 ```
 
-Or build it on the board, with TinyCC: copy the sources to the card (one folder, say
-`/frankdev/zx`), open `zx.c` in the IDE (`edit zx.c`, or F4 on it) and press Ctrl+F9, or
+Or build it on the board, with TinyCC: copy the sources to the card (one folder, as
+`/frankdev/src/zx`), open `zx.c` in the IDE (`edit zx.c`, or F4 on it) and press Ctrl+F9, or
 type `run zx.c [game.tap]`. `zx.c` is the whole program in one file (it includes `main.c`
 and `Z80.c`). TinyCC has no assembler and no fixed registers, so this build uses the C
 core alone, which is all `z80_arm.S` does in its configuration anyway. Unoptimised, it
